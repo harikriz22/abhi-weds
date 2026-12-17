@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhijith &amp; Megha — 4th February 2027 | Wedding Celebration</title>
+  <meta name="description" content="With the blessings of the Almighty & our elders, join Abhijith Jayakumar & Megha H. Nair on Thursday, 4th February 2027 at Puthiyakavu Temple, Ayiroor." />
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF7F0',
+            linen: '#F4ECE1',
+            espresso: '#2C221E',
+            umber: '#5E4D44',
+            terracotta: '#B6483A',
+            sage: '#4A7C7E',
+            gold: '#C48B38',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-terracotta/20 selection:text-espresso overflow-x-hidden">
+
+  <!-- Ambient Paper Grain Overlay -->
+  <div class="paper-grain pointer-events-none fixed inset-0 z-50 opacity-[0.035]" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 rounded-full bg-espresso text-ivory px-5 py-3 shadow-xl border border-gold/30 text-sm">
+      <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full border border-terracotta/40 flex items-center justify-center font-serif italic text-lg text-terracotta group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+          A&amp;M
+        </span>
+        <span class="font-serif text-xl tracking-wide text-espresso hidden sm:inline">Abhijith &amp; Megha</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-umber">
+        <a href="#story" class="nav-link hover:text-terracotta transition-colors">Families &amp; Story</a>
+        <a href="#cards" class="nav-link hover:text-terracotta transition-colors">Wedding Cards</a>
+        <a href="#memories" class="nav-link hover:text-terracotta transition-colors">Memories</a>
+        <a href="#details" class="nav-link hover:text-terracotta transition-colors">Rituals &amp; Muhurtham</a>
+        <a href="#travel" class="nav-link hover:text-terracotta transition-colors">Travel &amp; FAQ</a>
+        <a href="#wishes" class="nav-link hover:text-terracotta transition-colors">Blessings</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="open-rsvp-nav" class="px-5 py-2.5 rounded-full bg-terracotta text-ivory text-sm font-medium tracking-wide hover:bg-[#9c3b2f] transition-all shadow-sm hover:shadow-md active:scale-95">
+          RSVP
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-full border border-espresso/15 text-espresso hover:bg-linen transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-b border-espresso/10 px-6 py-6 space-y-4">
+      <a href="#story" class="block font-serif text-2xl text-espresso hover:text-terracotta">Families &amp; Story</a>
+      <a href="#cards" class="block font-serif text-2xl text-espresso hover:text-terracotta">Wedding Cards</a>
+      <a href="#memories" class="block font-serif text-2xl text-espresso hover:text-terracotta">Memories</a>
+      <a href="#details" class="block font-serif text-2xl text-espresso hover:text-terracotta">Rituals &amp; Muhurtham</a>
+      <a href="#travel" class="block font-serif text-2xl text-espresso hover:text-terracotta">Travel &amp; FAQ</a>
+      <a href="#wishes" class="block font-serif text-2xl text-espresso hover:text-terracotta">Warm Blessings</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-24 pb-16 flex items-center overflow-hidden">
+      <div class="absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -right-32 w-[36rem] h-[36rem] rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-7 text-center lg:text-left hero-stagger">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-linen border border-gold/40 text-xs uppercase tracking-[0.2em] text-umber">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            With the blessings of the Almighty &amp; our elders
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-script text-3xl sm:text-4xl text-terracotta">Subha Vivaham &middot; Warmly inviting you</p>
+            <h1 class="font-serif text-5xl sm:text-7xl xl:text-[5rem] leading-[1.02] tracking-tight text-espresso font-normal">
+              Abhijith <span class="italic font-light text-terracotta">&amp;</span> Megha
+            </h1>
+          </div>
+
+          <p class="text-umber text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            With hearts full of joy, we warmly invite you and your family to share in our happiness, bless our union, and celebrate with a traditional Kerala Sadhya.
+          </p>
+
+          <!-- Date & Venue Strip -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-sm text-espresso">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="calendar-heart" class="w-4 h-4 text-terracotta"></i>
+              <span class="font-medium">Thursday, 4th February 2027 &middot; 11:15 AM</span>
+            </div>
+            <span class="hidden sm:inline text-gold">•</span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-sage"></i>
+              <span class="font-medium">Puthiyakavu Temple, Ayiroor</span>
+            </div>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="pt-2">
+            <div class="inline-grid grid-cols-4 gap-3 sm:gap-5 p-4 sm:px-6 rounded-2xl bg-linen/80 border border-gold/30 backdrop-blur-sm">
+              <div class="text-center">
+                <span id="cd-days" class="block font-serif text-3xl sm:text-4xl text-espresso">000</span>
+                <span class="text-[11px] uppercase tracking-widest text-umber">Days</span>
+              </div>
+              <div class="text-center border-l border-espresso/10 pl-3 sm:pl-5">
+                <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl text-espresso">00</span>
+                <span class="text-[11px] uppercase tracking-widest text-umber">Hours</span>
+              </div>
+              <div class="text-center border-l border-espresso/10 pl-3 sm:pl-5">
+                <span id="cd-mins" class="block font-serif text-3xl sm:text-4xl text-espresso">00</span>
+                <span class="text-[11px] uppercase tracking-widest text-umber">Mins</span>
+              </div>
+              <div class="text-center border-l border-espresso/10 pl-3 sm:pl-5">
+                <span id="cd-secs" class="block font-serif text-3xl sm:text-4xl text-terracotta">00</span>
+                <span class="text-[11px] uppercase tracking-widest text-umber">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <button id="open-rsvp-hero" class="px-7 py-3.5 rounded-full bg-espresso text-ivory text-sm font-medium tracking-wide hover:bg-terracotta transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+              <span>RSVP &amp; Blessings</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <a href="#cards" class="px-7 py-3.5 rounded-full border border-espresso/20 text-espresso text-sm font-medium hover:bg-linen transition-all flex items-center gap-2">
+              <i data-lucide="mail-open" class="w-4 h-4 text-terracotta"></i>
+              <span>View Wedding Cards</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Arch Portrait -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end hero-image-wrap">
+          <div class="relative w-full max-w-md lg:max-w-lg">
+            <div class="absolute -inset-3 rounded-t-[260px] rounded-b-3xl border border-gold/50 pointer-events-none translate-x-2 translate-y-2"></div>
+            <div class="relative rounded-t-[260px] rounded-b-3xl overflow-hidden shadow-2xl border-4 border-ivory bg-linen aspect-[4/5]">
+              <img src="./assets/abhiwed.jpeg" alt="Watercolor portrait of Abhijith and Megha smiling together" class="w-full h-full object-cover object-[50%_75%] scale-[1.14] -translate-x-[5%] hover:scale-[1.18] transition-transform duration-1000" />
+              <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-espresso/60 to-transparent"></div>
+              <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-ivory/95 text-xs tracking-widest uppercase">
+                <span>Ayiroor &middot; Kerala</span>
+                <span class="font-script text-2xl normal-case tracking-normal">Subha Vivaham</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIES & STORY SECTION -->
+    <section id="story" class="py-24 sm:py-32 bg-linen/60 border-y border-espresso/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 reveal-up">
+          <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">Two Families, One Home</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-espresso">With Love &amp; Blessings</h2>
+          <p class="text-umber leading-relaxed">
+            Rooted in the warmth of Kerala hospitality, our families come together to celebrate Abhijith &amp; Megha’s new beginning.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="story-card bg-ivory rounded-2xl p-7 border border-gold/30 shadow-sm hover:shadow-md transition-all">
+            <span class="inline-block px-3 py-1 rounded-full bg-linen text-terracotta text-xs font-medium mb-4">Groom’s Family</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Abhijith Jayakumar</h3>
+            <p class="text-sm text-umber leading-relaxed">
+              Son of <strong>Late. Mr. Jayakumar &amp; Mrs. Sreelatha</strong><br />
+              Ravivihar House, Pallikkal P.O, Noranad
+            </p>
+          </article>
+
+          <article class="story-card bg-ivory rounded-2xl p-7 border border-gold/30 shadow-sm hover:shadow-md transition-all">
+            <span class="inline-block px-3 py-1 rounded-full bg-linen text-sage text-xs font-medium mb-4">Bride’s Family</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Megha H. Nair</h3>
+            <p class="text-sm text-umber leading-relaxed">
+              Daughter of <strong>Mr. Hariprasad &amp; Mrs. Jayasree</strong><br />
+              Naduvilethu House, Kottathoor P.O, Ayiroor
+            </p>
+          </article>
+
+          <article class="story-card bg-ivory rounded-2xl p-7 border border-gold/30 shadow-sm hover:shadow-md transition-all">
+            <span class="inline-block px-3 py-1 rounded-full bg-linen text-gold text-xs font-medium mb-4">Sharing the Joy</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Dearly Loved Ones</h3>
+            <p class="text-sm text-umber leading-relaxed">
+              Sharing the joy &amp; happiness: <strong>Meera</strong>, along with all grandparents, cousins, aunts, uncles, and lifelong friends.
+            </p>
+          </article>
+
+          <article class="story-card bg-espresso text-ivory rounded-2xl p-7 border border-gold/40 shadow-md">
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta/40 text-gold text-xs font-medium mb-4">Muhurtham</span>
+            <h3 class="font-serif text-2xl text-ivory mb-2">4th February 2027</h3>
+            <p class="text-sm text-ivory/85 leading-relaxed">
+              <strong>11:15 AM – 12:00 PM</strong><br />
+              Puthiyakavu Temple, Ayiroor.<br />
+              Traditional Kerala Sadhya to follow.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEDDING CARDS SUITE SECTION -->
+    <section id="cards" class="py-24 sm:py-32 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+          <div class="space-y-3 max-w-xl">
+            <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">The Wedding Card Suite</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-espresso">Your Wedding Cards</h2>
+            <p class="text-umber">
+              Browse the bespoke Indian wedding cards crafted for Abhijith &amp; Megha—including the Cover Card, Formal Invitation Card, Full Keepsake, and Printable PDF.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 no-print">
+            <a href="./assets/Abhijith-Megha-Wedding-Cards.pdf" download class="px-5 py-2.5 rounded-full bg-terracotta text-ivory text-sm font-medium hover:bg-[#9c3b2f] transition-colors flex items-center gap-2 shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Printable PDF</span>
+            </a>
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-full border border-espresso/20 text-sm text-espresso hover:bg-linen transition-colors flex items-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4 text-terracotta"></i>
+              <span>Print Card</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Selector Tabs -->
+        <div class="flex flex-wrap gap-3 mb-10 no-print" role="tablist" aria-label="Wedding Cards">
+          <button class="card-tab active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-espresso text-ivory hover:text-ivory" data-card="cover">
+            1. Cover Card
+          </button>
+          <button class="card-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-linen text-umber hover:text-espresso" data-card="invitation">
+            2. Invitation Card
+          </button>
+          <button class="card-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-linen text-umber hover:text-espresso" data-card="full">
+            3. Full Keepsake Card
+          </button>
+          <button class="card-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-linen text-umber hover:text-espresso" data-card="digital">
+            4. Interactive Blessing Card
+          </button>
+        </div>
+
+        <!-- Interactive Card Stage -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <!-- Card 1: Existing Cover Card -->
+            <div id="card-panel-cover" class="wedding-card-panel">
+              <div class="invitation-paper rounded-2xl p-4 sm:p-6 shadow-xl border border-gold/40 bg-[#FFFDF9]">
+                <img src="./assets/card-1-cover.png" alt="Abhijith & Megha Wedding Cover Card" class="w-full rounded-xl shadow-sm object-contain max-h-[640px] mx-auto" />
+              </div>
+            </div>
+
+            <!-- Card 2: Existing Invitation Card -->
+            <div id="card-panel-invitation" class="wedding-card-panel hidden">
+              <div class="invitation-paper rounded-2xl p-4 sm:p-6 shadow-xl border border-gold/40 bg-[#FFFDF9]">
+                <img src="./assets/card-2-invitation.png" alt="Abhijith & Megha Formal Wedding Invitation Card" class="w-full rounded-xl shadow-sm object-contain max-h-[640px] mx-auto" />
+              </div>
+            </div>
+
+            <!-- Card 3: Full Keepsake Card -->
+            <div id="card-panel-full" class="wedding-card-panel hidden">
+              <div class="invitation-paper rounded-2xl p-4 sm:p-6 shadow-xl border border-gold/40 bg-[#FFFDF9]">
+                <img src="./assets/wedding-card-full.png" alt="Abhijith & Megha Full Wedding Card" class="w-full rounded-xl shadow-sm object-contain max-h-[640px] mx-auto" />
+              </div>
+            </div>
+
+            <!-- Card 4: Interactive Digital Card with Radha-Krishna Art -->
+            <div id="card-panel-digital" class="wedding-card-panel hidden">
+              <div class="invitation-paper relative rounded-2xl p-7 sm:p-10 shadow-xl border border-gold/40 bg-[#FFFDF9] text-center">
+                <div class="border border-gold/40 rounded-xl p-6 sm:p-8 space-y-5">
+                  <img src="./assets/krishn-blended.jpg" alt="Radha and Krishna watercolor blessing" class="w-36 h-36 mx-auto rounded-full object-cover border-2 border-gold/50 shadow-md" />
+                  <p class="text-[11px] uppercase tracking-[0.25em] text-umber">With the blessings of the Almighty &amp; our elders</p>
+                  <div class="text-sm text-umber">
+                    <p class="font-serif text-lg text-espresso font-medium">Late. Mr. Jayakumar &amp; Mrs. Sreelatha</p>
+                    <p class="text-xs">Ravivihar House, Pallikkal P.O, Noranad</p>
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="font-serif text-3xl sm:text-4xl text-espresso">Abhijith Jayakumar</h3>
+                    <p class="font-script text-3xl text-terracotta">with</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-espresso">Megha H. Nair</h3>
+                  </div>
+                  <div class="text-xs text-umber">
+                    D/o. Mr. Hariprasad &amp; Mrs. Jayasree &middot; Naduvilethu House, Kottathoor P.O, Ayiroor
+                  </div>
+                  <div class="py-3 border-y border-gold/30 text-sm text-espresso space-y-1">
+                    <p class="font-serif text-xl">Thursday, 4th February 2027 &middot; 11:15 AM – 12:00 PM</p>
+                    <p class="text-xs uppercase tracking-widest text-terracotta">Puthiyakavu Temple, Ayiroor</p>
+                  </div>
+                  <p class="text-xs text-umber">Sharing the joy &amp; happiness: <strong>Meera</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Companion Temple Card & Quick Actions -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-2xl overflow-hidden border border-gold/30 bg-linen shadow-lg">
+              <img src="./assets/temple.png" alt="Puthiyakavu Temple Ayiroor illustration" class="w-full h-64 object-cover bg-ivory" />
+              <div class="p-6 space-y-3">
+                <h3 class="font-serif text-2xl text-espresso">Puthiyakavu Temple, Ayiroor</h3>
+                <p class="text-sm text-umber leading-relaxed">
+                  Join us for the sacred Muhurtham between <strong>11:15 AM and 12:00 PM</strong> on Thursday, February 4, 2027, followed by a traditional Sadhya feast.
+                </p>
+                <div class="pt-1 text-xs text-umber space-y-1">
+                  <p>Family Contacts: <a href="tel:+919400730125" class="text-terracotta font-medium hover:underline">+91 94007 30125</a> &middot; <a href="tel:+919495438051" class="text-terracotta font-medium hover:underline">+91 94954 38051</a></p>
+                </div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button id="download-ics" class="px-4 py-2 rounded-full bg-espresso text-ivory text-xs font-medium hover:bg-terracotta transition-colors flex items-center gap-2">
+                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                    <span>Add to Calendar (.ics)</span>
+                  </button>
+                  <button id="copy-address" class="px-4 py-2 rounded-full border border-espresso/20 text-espresso text-xs font-medium hover:bg-ivory transition-colors flex items-center gap-2">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Venue</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHERISHED MEMORIES GALLERY -->
+    <section id="memories" class="py-24 sm:py-32 bg-linen/70 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+          <div class="space-y-3">
+            <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">Film &amp; Keepsakes</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-espresso">Cherished Memories</h2>
+            <p class="text-umber max-w-xl">
+              Warm moments, sacred blessings, and pre-wedding joy. Click any frame to view it full-size.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter memories">
+            <button class="memory-filter active px-4 py-2 rounded-full text-xs font-medium bg-espresso text-ivory hover:text-ivory transition-all" data-filter="all">All Moments</button>
+            <button class="memory-filter px-4 py-2 rounded-full text-xs font-medium bg-ivory text-umber hover:text-espresso border border-espresso/10 transition-all" data-filter="celebration">Celebrations</button>
+            <button class="memory-filter px-4 py-2 rounded-full text-xs font-medium bg-ivory text-umber hover:text-espresso border border-espresso/10 transition-all" data-filter="blessings">Blessings</button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7" id="memories-grid">
+          <figure class="memory-item group cursor-pointer bg-ivory p-3.5 pb-6 rounded-xl border border-espresso/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+            data-category="celebration"
+            data-img="./assets/abhiwed.jpeg"
+            data-title="Abhijith &amp; Megha"
+            data-date="Painted Keepsake Portrait"
+            data-caption="Our favorite watercolor portrait—warm smiles, soft rose &amp; cream hues, and a lifetime of love ahead.">
+            <div class="aspect-[4/5] rounded-lg overflow-hidden bg-linen mb-4">
+              <img src="./assets/abhiwed.jpeg" alt="Watercolor portrait of Abhijith and Megha" class="w-full h-full object-cover object-[50%_75%] scale-[1.12] -translate-x-[4%] group-hover:scale-[1.16] transition-transform duration-700" />
+            </div>
+            <figcaption class="px-1">
+              <p class="font-serif text-xl text-espresso">Abhijith &amp; Megha</p>
+              <p class="text-xs text-umber mt-1">Painted Keepsake Portrait</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item group cursor-pointer bg-ivory p-3.5 pb-6 rounded-xl border border-espresso/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 lg:translate-y-4"
+            data-category="celebration"
+            data-img="./assets/mehendi-chai.jpg"
+            data-title="Nilavilakku &amp; Evening Chai"
+            data-date="Pre-Wedding Courtyard"
+            data-caption="Warm terracotta chai, glowing brass lamps, marigold garlands, and family stories late into the evening.">
+            <div class="aspect-[4/5] rounded-lg overflow-hidden bg-linen mb-4">
+              <img src="./assets/mehendi-chai.jpg" alt="Henna hands with chai and brass nilavilakku lamps" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <figcaption class="px-1">
+              <p class="font-serif text-xl text-espresso">Nilavilakku &amp; Evening Chai</p>
+              <p class="text-xs text-umber mt-1">Pre-Wedding Courtyard</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item group cursor-pointer bg-ivory p-3.5 pb-6 rounded-xl border border-espresso/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+            data-category="blessings"
+            data-img="./assets/krishn-blended.jpg"
+            data-title="Radha &amp; Krishna Blessings"
+            data-date="Sacred Invitation Art"
+            data-caption="The timeless watercolor centerpiece gracing our wedding invitation suite.">
+            <div class="aspect-[4/5] rounded-lg overflow-hidden bg-linen mb-4">
+              <img src="./assets/krishn-blended.jpg" alt="Radha and Krishna watercolor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <figcaption class="px-1">
+              <p class="font-serif text-xl text-espresso">Radha &amp; Krishna Blessings</p>
+              <p class="text-xs text-umber mt-1">Sacred Invitation Art</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-item group cursor-pointer bg-ivory p-3.5 pb-6 rounded-xl border border-espresso/10 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 lg:translate-y-4"
+            data-category="blessings"
+            data-img="./assets/radha-krishna-hands.jpg"
+            data-title="Sacred Promises"
+            data-date="Ayiroor · Puthiyakavu"
+            data-caption="A gentle reminder of devotion, patience, and lifelong companionship as we step into marriage.">
+            <div class="aspect-[4/5] rounded-lg overflow-hidden bg-linen mb-4">
+              <img src="./assets/radha-krishna-hands.jpg" alt="Sacred hands artwork" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <figcaption class="px-1">
+              <p class="font-serif text-xl text-espresso">Sacred Promises</p>
+              <p class="text-xs text-umber mt-1">Ayiroor &middot; Puthiyakavu</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILS & RITUALS SCHEDULE SECTION -->
+    <section id="details" class="py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-16 reveal-up">
+          <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">Celebrations &amp; Muhurtham</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-espresso">Wedding Rituals &amp; Schedule</h2>
+          <p class="text-umber">Every moment is filled with warmth, music, and togetherness. Here is how our celebrations unfold.</p>
+        </div>
+
+        <div class="bg-linen/80 rounded-3xl p-6 sm:p-10 border border-gold/30 shadow-sm">
+          <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="day-tab active px-6 py-2.5 rounded-full text-sm font-medium bg-espresso text-ivory hover:text-ivory transition-all" data-day="eve">Wed &middot; Feb 3 (Eve)</button>
+            <button class="day-tab px-6 py-2.5 rounded-full text-sm font-medium bg-ivory text-umber hover:text-espresso transition-all" data-day="wedding">Thu &middot; Feb 4 (Wedding Day)</button>
+            <button class="day-tab px-6 py-2.5 rounded-full text-sm font-medium bg-ivory text-umber hover:text-espresso transition-all" data-day="post">Fri &middot; Feb 5 (Post-Wedding)</button>
+          </div>
+
+          <!-- Eve: Feb 3 -->
+          <div id="day-eve" class="day-panel grid md:grid-cols-2 gap-6">
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10">
+              <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">5:30 PM Onwards</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Haldi, Mehendi &amp; Nilavilakku</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">An intimate evening at home with marigold garlands, traditional songs, henna, and warm filter coffee with family and close friends.</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10 flex flex-col justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-sage font-semibold">Family Dinner</span>
+                <h3 class="font-serif text-2xl text-espresso mt-1">Home-Cooked Feast</h3>
+              </div>
+              <p class="text-sm text-umber mt-2">Followed by a comforting family dinner and music beneath the courtyard lights.</p>
+            </div>
+          </div>
+
+          <!-- Wedding Day: Feb 4 -->
+          <div id="day-wedding" class="day-panel hidden grid md:grid-cols-3 gap-6">
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10">
+              <span class="text-xs uppercase tracking-widest text-sage font-semibold">10:30 AM</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Nadaswaram Welcome</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">Arrival of the groom’s family and guests at Puthiyakavu Temple, Ayiroor, greeted with traditional lamps and Panchavadyam.</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-6 border border-gold/40 shadow-sm">
+              <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">11:15 AM – 12:00 PM</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Subha Muhurtham</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">The sacred Thali Kettu and exchange of jasmine garlands in the presence of elders and loved ones.</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10">
+              <span class="text-xs uppercase tracking-widest text-gold font-semibold">12:30 PM Onwards</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Traditional Kerala Sadhya</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">A grand 24-course vegetarian Sadhya served on fresh banana leaves, ending with warm Palada Payasam.</p>
+            </div>
+          </div>
+
+          <!-- Post Wedding: Feb 5 -->
+          <div id="day-post" class="day-panel hidden grid md:grid-cols-2 gap-6">
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10">
+              <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">11:00 AM Onwards</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Grihapravesham &amp; Warm Gathering</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">Welcoming Megha to Ravivihar House, Noranad with traditional Nilavilakku lighting, sweets, and blessings from elders.</p>
+            </div>
+            <div class="bg-ivory rounded-2xl p-6 border border-espresso/10">
+              <span class="text-xs uppercase tracking-widest text-sage font-semibold">Need Directions?</span>
+              <h3 class="font-serif text-2xl text-espresso mt-1">Call Our Families</h3>
+              <p class="text-sm text-umber mt-2 leading-relaxed">Reach us anytime on <strong>+91 94007 30125</strong> or <strong>+91 94954 38051</strong> for travel help or temple directions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL & COMFORT FAQ -->
+    <section id="travel" class="py-24 sm:py-32 bg-linen/60 border-t border-espresso/10">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="text-center space-y-3 mb-14 reveal-up">
+          <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">Guest Comfort</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-espresso">Travel, Attire &amp; FAQ</h2>
+        </div>
+
+        <div class="space-y-4" id="faq-list">
+          <div class="faq-item bg-ivory rounded-2xl border border-espresso/10 overflow-hidden">
+            <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serif text-xl sm:text-2xl text-espresso">
+              <span>How do we reach Puthiyakavu Temple, Ayiroor?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-terracotta shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-sm text-umber leading-relaxed">
+              Ayiroor is well-connected by road in Pathanamthitta district, Kerala. Nearest railway stations are <strong>Chengannur</strong> and <strong>Thiruvalla</strong> (~25–30 minutes away), and nearest airports are <strong>Trivandrum (TRV)</strong> and <strong>Cochin (COK)</strong>. Call <strong>94007 30125</strong> if you need local pickup assistance!
+            </div>
+          </div>
+
+          <div class="faq-item bg-ivory rounded-2xl border border-espresso/10 overflow-hidden">
+            <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serif text-xl sm:text-2xl text-espresso">
+              <span>What should we wear for the temple ceremony?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-terracotta shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-sm text-umber leading-relaxed">
+              Traditional Kerala Kasavu sarees, Mundu, silk kurtas, or comfortable festive Indian attire in warm ivory, gold, terracotta, or peacock teal are warmly welcomed. February mornings in Kerala are pleasant and sunny—light breathable fabrics are ideal.
+            </div>
+          </div>
+
+          <div class="faq-item bg-ivory rounded-2xl border border-espresso/10 overflow-hidden">
+            <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serif text-xl sm:text-2xl text-espresso">
+              <span>Will the Sadhya accommodate dietary preferences?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-terracotta shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 text-sm text-umber leading-relaxed">
+              Yes! Our traditional Sadhya is 100% vegetarian, freshly prepared with local ingredients. If you have any specific allergies (such as nut or dairy sensitivities), simply mention them in your RSVP and our family will gladly take care of you.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARM WISHES / GUESTBOOK -->
+    <section id="wishes" class="py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">Blessings &amp; Wishes</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-espresso">Leave a Warm Blessing</h2>
+            <p class="text-umber text-sm leading-relaxed">
+              Share your blessings, a fond memory, or a warm note for Abhijith &amp; Megha as they begin their life together.
+            </p>
+
+            <form id="wish-form" class="space-y-4 bg-linen/80 p-6 rounded-2xl border border-espresso/10">
+              <div>
+                <label for="wish-name" class="block text-xs uppercase tracking-wider text-umber mb-1.5">Your Name / Family</label>
+                <input id="wish-name" type="text" required placeholder="e.g. Unni Uncle &amp; Rema Aunty" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label for="wish-text" class="block text-xs uppercase tracking-wider text-umber mb-1.5">Your Blessing or Note</label>
+                <textarea id="wish-text" rows="3" required placeholder="Share your warm wishes..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-full bg-espresso text-ivory text-sm font-medium hover:bg-terracotta transition-colors">
+                Pin Blessing to Wall
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5" id="wishes-wall">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-ivory/90 py-16 border-t border-gold/20">
+    <div class="max-w-5xl mx-auto px-5 text-center space-y-4">
+      <p class="font-script text-4xl text-gold">Abhijith &amp; Megha</p>
+      <p class="font-serif text-xl text-ivory/85">Thursday, 4th February 2027 &middot; Puthiyakavu Temple, Ayiroor</p>
+      <p class="text-xs text-ivory/65">Mob: +91 94007 30125 &middot; +91 94954 38051 &middot; Sharing the joy: Meera</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR MEMORIES -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/90 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Memory Photo Viewer">
+    <button id="lightbox-close" aria-label="Close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20 flex items-center justify-center transition-colors">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-3xl w-full bg-ivory rounded-2xl overflow-hidden shadow-2xl border border-gold/30 grid md:grid-cols-12">
+      <div class="md:col-span-7 bg-linen">
+        <img id="lightbox-img" src="" alt="" class="w-full h-72 md:h-[28rem] object-cover" />
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+        <span id="lightbox-date" class="text-xs uppercase tracking-widest text-terracotta font-medium"></span>
+        <h3 id="lightbox-title" class="font-serif text-3xl text-espresso"></h3>
+        <p id="lightbox-caption" class="text-sm text-umber leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP MODAL -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="rsvp-heading">
+    <div class="relative w-full max-w-lg bg-ivory rounded-3xl p-7 sm:p-10 shadow-2xl border border-gold/40 max-h-[90vh] overflow-y-auto">
+      <button id="close-rsvp" aria-label="Close RSVP" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-linen text-espresso hover:bg-terracotta hover:text-ivory flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="rsvp-form-wrap" class="space-y-6">
+        <div class="text-center space-y-2">
+          <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-medium">February 4, 2027 &middot; Ayiroor</span>
+          <h2 id="rsvp-heading" class="font-serif text-4xl text-espresso">Bless &amp; Celebrate With Us</h2>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <div>
+            <label for="rsvp-name" class="block text-xs uppercase tracking-wider text-umber mb-1">Full Name / Family</label>
+            <input id="rsvp-name" type="text" required placeholder="Arjun &amp; Lakshmi Menon" class="w-full px-4 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="attendance" value="yes" checked class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-espresso/15 bg-linen/50 text-center text-sm peer-checked:bg-espresso peer-checked:text-ivory peer-checked:border-espresso transition-all">
+                Attending Muhurtham
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="attendance" value="no" class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-espresso/15 bg-linen/50 text-center text-sm peer-checked:bg-espresso peer-checked:text-ivory peer-checked:border-espresso transition-all">
+                Blessing From Afar
+              </div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="rsvp-guests" class="block text-xs uppercase tracking-wider text-umber mb-1">Family / Guests</label>
+              <select id="rsvp-guests" class="w-full px-4 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4+ Family Members</option>
+              </select>
+            </div>
+            <div>
+              <label for="rsvp-diet" class="block text-xs uppercase tracking-wider text-umber mb-1">Dietary Notes</label>
+              <input id="rsvp-diet" type="text" placeholder="Sadhya / Any Allergies" class="w-full px-4 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div>
+            <label for="rsvp-song" class="block text-xs uppercase tracking-wider text-umber mb-1">Warm Note for Abhijith &amp; Megha</label>
+            <input id="rsvp-song" type="text" placeholder="Can't wait for the Sadhya!" class="w-full px-4 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta text-ivory text-sm font-medium tracking-wide hover:bg-[#9c3b2f] transition-colors shadow-md">
+            Confirm RSVP
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="rsvp-success" class="hidden text-center py-8 space-y-4">
+        <div class="mx-auto w-14 h-14 rounded-full bg-sage/20 text-sage flex items-center justify-center">
+          <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-serif text-3xl text-espresso">Thank You, <span id="rsvp-confirm-name">Friend</span>!</h3>
+        <p class="text-sm text-umber leading-relaxed">
+          Your warm presence and blessings mean the world to our families. We look forward to welcoming you at Puthiyakavu Temple, Ayiroor!
+        </p>
+        <button id="rsvp-done" class="px-6 py-2.5 rounded-full bg-espresso text-ivory text-xs font-medium hover:bg-terracotta transition-colors">
+          Back to Celebration
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Interactive Script -->
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Clara & Julian — Warm Editorial Wedding Styles
+   ========================================================================== */
+
+:root {
+  --ivory: #FBF7F0;
+  --linen: #F4ECE1;
+  --espresso: #2C221E;
+  --umber: #5E4D44;
+  --terracotta: #B86B4B;
+  --sage: #7A896C;
+  --gold: #C89D66;
+}
+
+/* Subtle tactile paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Sticky Navbar Scroll State */
+#navbar.scrolled {
+  background-color: rgba(251, 247, 240, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(44, 34, 30, 0.08);
+  box-shadow: 0 4px 24px rgba(44, 34, 30, 0.04);
+}
+
+/* Invitation Paper Card Elevation & Subtle Warmth */
+.invitation-paper {
+  background-image: radial-gradient(circle at top right, rgba(200, 157, 102, 0.08), transparent 60%),
+                    radial-gradient(circle at bottom left, rgba(184, 107, 75, 0.06), transparent 60%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.invitation-paper:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px -12px rgba(44, 34, 30, 0.14);
+}
+
+/* Custom Warm Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(94, 77, 68, 0.25);
+  border-radius: 9999px;
+  border: 2px solid var(--ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 107, 75, 0.55);
+}
+
+/* Smooth Print Styles for Keepsake Cards */
+@media print {
+  header,
+  footer,
+  .no-print,
+  #hero,
+  #story,
+  #memories,
+  #details,
+  #travel,
+  #wishes,
+  #rsvp-modal,
+  #lightbox,
+  #toast {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  #cards {
+    padding: 0 !important;
+  }
+
+  .wedding-card-panel {
+    display: block !important;
+    page-break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+}
