@@ -449,6 +449,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 13. Background Wedding Audio Player (Audio Only)
+  const audio = document.getElementById('wedding-audio');
+  const musicToggle = document.getElementById('music-toggle');
+  const musicPlayIcon = document.getElementById('music-play-icon');
+  const musicPauseIcon = document.getElementById('music-pause-icon');
+  const musicStatus = document.getElementById('music-status');
+  const musicBars = document.getElementById('music-bars');
+  let userPausedMusic = false;
+
+  function syncMusicUI(isPlaying) {
+    if (!musicToggle) return;
+    musicToggle.setAttribute('aria-pressed', String(isPlaying));
+    musicToggle.setAttribute('aria-label', isPlaying ? 'Pause wedding music' : 'Play wedding music');
+    if (musicPlayIcon) musicPlayIcon.classList.toggle('hidden', isPlaying);
+    if (musicPauseIcon) musicPauseIcon.classList.toggle('hidden', !isPlaying);
+    if (musicBars) {
+      musicBars.classList.toggle('hidden', !isPlaying);
+      musicBars.classList.toggle('flex', isPlaying);
+    }
+    if (musicStatus) musicStatus.textContent = isPlaying ? 'Playing gently' : 'Tap to play';
+  }
+
+  if (audio && musicToggle) {
+    audio.volume = 0.55;
+
+    musicToggle.addEventListener('click', async () => {
+      if (audio.paused) {
+        userPausedMusic = false;
+        try {
+          await audio.play();
+          syncMusicUI(true);
+        } catch {
+          showToast('Tap again to play wedding music');
+        }
+      } else {
+        userPausedMusic = true;
+        audio.pause();
+        syncMusicUI(false);
+      }
+    });
+
+    // Gentle auto-start on first user interaction anywhere on the page
+    const startOnFirstInteraction = async (e) => {
+      if (e && e.target && e.target.closest && e.target.closest('#music-toggle')) return;
+      if (userPausedMusic || !audio.paused) return;
+      try {
+        await audio.play();
+        syncMusicUI(true);
+      } catch {
+        // Browser blocked autoplay; user can click the music pill directly
+      }
+      window.removeEventListener('pointerdown', startOnFirstInteraction);
+      window.removeEventListener('keydown', startOnFirstInteraction);
+    };
+
+    window.addEventListener('pointerdown', startOnFirstInteraction, { once: true });
+    window.addEventListener('keydown', startOnFirstInteraction, { once: true });
+  }
+
   // Global Escape key closes modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {

@@ -47,6 +47,29 @@
   <!-- Ambient Paper Grain Overlay -->
   <div class="paper-grain pointer-events-none fixed inset-0 z-50 opacity-[0.035]" aria-hidden="true"></div>
 
+  <!-- Background Wedding Audio (Audio Only) -->
+  <audio id="wedding-audio" src="./assets/wedding-music.mp3" loop preload="metadata"></audio>
+
+  <!-- Floating Warm Music Pill -->
+  <div id="music-player" class="fixed bottom-6 left-6 z-40 no-print">
+    <button id="music-toggle" type="button" aria-label="Play wedding music" aria-pressed="false"
+      class="group flex items-center gap-3 rounded-full bg-ivory/95 backdrop-blur-md text-espresso px-4 py-2.5 shadow-lg border border-gold/40 hover:border-terracotta/60 transition-all active:scale-95">
+      <span id="music-icon-wrap" class="w-8 h-8 rounded-full bg-terracotta text-ivory flex items-center justify-center shrink-0 transition-colors group-hover:bg-espresso">
+        <i id="music-play-icon" data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+        <i id="music-pause-icon" data-lucide="pause" class="w-4 h-4 hidden"></i>
+      </span>
+      <span class="text-left pr-1">
+        <span class="block text-xs font-medium leading-tight text-espresso">Wedding Melody</span>
+        <span id="music-status" class="block text-[11px] text-umber leading-tight">Tap to play</span>
+      </span>
+      <span id="music-bars" class="hidden items-end gap-0.5 h-3.5 pr-1" aria-hidden="true">
+        <span class="music-bar w-0.5 bg-terracotta rounded-full"></span>
+        <span class="music-bar w-0.5 bg-gold rounded-full"></span>
+        <span class="music-bar w-0.5 bg-terracotta rounded-full"></span>
+      </span>
+    </button>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="flex items-center gap-3 rounded-full bg-espresso text-ivory px-5 py-3 shadow-xl border border-gold/30 text-sm">
