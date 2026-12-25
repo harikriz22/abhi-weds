@@ -560,8 +560,47 @@ main > .unpainted h2::after {
 }
 
 .couple-card {
+  position: relative;
+  overflow: hidden;
   border-radius: 2rem;
   transition: box-shadow 0.45s ease;
+}
+
+.couple-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.couple-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.couple-card.paint-marigold::before {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(224, 178, 92, 0.28), transparent 48%),
+    radial-gradient(circle at 86% 24%, rgba(235, 168, 125, 0.24), transparent 46%),
+    radial-gradient(circle at 22% 84%, rgba(196, 139, 56, 0.22), transparent 52%),
+    radial-gradient(circle at 82% 78%, rgba(242, 206, 148, 0.3), transparent 50%),
+    linear-gradient(155deg, rgba(251, 244, 232, 0.65), rgba(247, 234, 212, 0.8));
+}
+
+.couple-card.paint-rose::before {
+  background:
+    radial-gradient(circle at 16% 20%, rgba(228, 142, 168, 0.26), transparent 48%),
+    radial-gradient(circle at 85% 22%, rgba(180, 45, 98, 0.16), transparent 46%),
+    radial-gradient(circle at 20% 82%, rgba(240, 184, 198, 0.32), transparent 52%),
+    radial-gradient(circle at 84% 80%, rgba(212, 126, 158, 0.22), transparent 50%),
+    linear-gradient(155deg, rgba(251, 244, 246, 0.65), rgba(247, 232, 238, 0.8));
+}
+
+.couple-card:hover::before {
+  opacity: 1;
 }
 
 .couple-card:hover {
