@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 12. RSVP Modal: replies are emailed to the family, with WhatsApp as the backup
   // Free key from web3forms.com, made with the email that should receive RSVPs. It is safe to publish.
   // While it is empty, replies go through WhatsApp only.
-  const EMAIL_KEY = '';
+  const EMAIL_KEY = '7878a66f-9041-42ce-bd47-c8868e9c2bd5';
   const WHATSAPP = '916238374863';
   const rsvpModal = document.getElementById('rsvp-modal');
   const openRsvpBtns = [document.getElementById('open-rsvp-nav'), document.getElementById('open-rsvp-hero'), document.getElementById('open-rsvp-end')];
