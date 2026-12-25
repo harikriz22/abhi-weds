@@ -1043,3 +1043,21 @@ a,
   transform: scale(1);
   clip-path: circle(145% at 50% 50%);
 }
+
+/* Special multi-color watercolor mix style for Hari's wish card */
+.wish-hari {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(180, 45, 98, 0.2), transparent 48%),
+    radial-gradient(circle at 88% 20%, rgba(196, 139, 56, 0.24), transparent 48%),
+    radial-gradient(circle at 18% 86%, rgba(44, 120, 128, 0.18), transparent 50%),
+    radial-gradient(circle at 85% 84%, rgba(92, 138, 90, 0.2), transparent 50%),
+    linear-gradient(135deg, #FBF7F0 0%, #F7EDF2 52%, #F6EFE2 100%);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.wish-hari:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -10px rgba(59, 26, 46, 0.16);
+}

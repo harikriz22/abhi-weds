@@ -263,11 +263,16 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Naduvilethu Family',
       text: 'Warmest welcome to everyone joining us at Puthiyakavu Temple. Cannot wait to celebrate together over Sadhya!',
     },
+    {
+      name: 'Hari',
+      text: 'All the very best, Abhijith & Megha! Wishing you both a lifetime of love, laughter, and endless happiness together.',
+      special: 'hari',
+    },
   ];
 
   const wishesWall = document.getElementById('wishes-wall');
   const wishForm = document.getElementById('wish-form');
-  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v3';
+  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v4';
 
   const PAINTS = ['rose', 'marigold', 'peacock', 'leaf'];
 
@@ -286,7 +291,11 @@ document.addEventListener('DOMContentLoaded', () => {
     wishesWall.innerHTML = '';
     wishes.forEach((w, i) => { // counted from the oldest, so a card keeps its colour
       const card = document.createElement('article');
-      card.className = `paint-card paint-${PAINTS[(wishes.length - i) % PAINTS.length]} bg-ivory rounded-2xl p-6 border border-plum/10 flex flex-col justify-between space-y-4`;
+      if (w.special === 'hari') {
+        card.className = 'wish-hari rounded-2xl p-6 border border-marigold/45 shadow-sm flex flex-col justify-between space-y-4';
+      } else {
+        card.className = `paint-card paint-${PAINTS[(wishes.length - i) % PAINTS.length]} bg-ivory rounded-2xl p-6 border border-plum/10 flex flex-col justify-between space-y-4`;
+      }
       const quote = document.createElement('p');
       quote.className = 'font-serif italic text-lg text-plum leading-relaxed';
       quote.textContent = `“${w.text}”`;
