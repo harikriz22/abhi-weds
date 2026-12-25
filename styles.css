@@ -892,9 +892,38 @@ a,
     margin-bottom: 1.25rem;
   }
 
+  /* Avoid 3D preserve-3d GPU texture rasterization on mobile so text stays razor-sharp */
+  .couple-flip-scene {
+    perspective: none;
+  }
+
+  .couple-flip-inner {
+    transform-style: flat;
+    transform: none !important;
+    transition: none;
+  }
+
+  .couple-flip-face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .couple-flip-scene.is-flipped .couple-flip-face:not(.couple-flip-face--back) {
+    display: none;
+  }
+
   .couple-flip-face--back {
+    position: relative;
+    inset: auto;
+    transform: none;
+    display: none;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .couple-flip-scene.is-flipped .couple-flip-face--back {
+    display: flex;
   }
 
   /* Show the connecting '&' medallion centered between stacked Groom & Bride cards on mobile */
@@ -951,7 +980,7 @@ a,
 
 .mobile-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
