@@ -221,76 +221,174 @@
         </div>
 
         <div class="relative grid md:grid-cols-2 gap-10 lg:gap-16 items-stretch">
-          <!-- Center Connecting Medallion (Desktop) -->
-          <div class="couple-medallion" aria-hidden="true">
+          <!-- Center Connecting Medallion (Clickable Pushpanjali / Petal Shower) -->
+          <button id="medallion-bless" type="button" class="couple-medallion" title="Tap to shower blessings on Abhijith &amp; Megha" aria-label="Shower blessings on Abhijith and Megha">
             <span class="font-script text-3xl text-rose leading-none mt-1">&amp;</span>
+          </button>
+
+          <!-- Groom 3D Flip Card -->
+          <div class="couple-flip-scene" data-person="groom">
+            <div class="couple-flip-inner">
+              <!-- Front -->
+              <article class="couple-flip-face couple-card paint-card paint-marigold bg-ivory p-6 sm:p-8 border border-marigold/40 shadow-md flex flex-col h-full">
+                <div class="couple-arch-wrap">
+                  <div class="couple-arch-outer couple-arch-outer--gold"></div>
+                  <div class="couple-arch-frame couple-groom-bg">
+                    <img src="./assets/groom-abhijith.jpg?v=2" alt="Smiling portrait of Abhijith Jayakumar" class="couple-groom-img w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
+                    <div class="couple-arch-scrim"></div>
+                    <span class="couple-role-badge">
+                      <span class="w-1.5 h-1.5 rounded-full bg-marigold"></span>
+                      The Groom
+                    </span>
+                  </div>
+                </div>
+
+                <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    <h3 class="font-serif text-3xl sm:text-4xl text-plum">Abhijith Jayakumar</h3>
+                    <p class="text-xs uppercase tracking-wider text-rose font-medium">
+                      S/o Late. Mr. Jayakumar &amp; Mrs. Sreelatha
+                    </p>
+                    <p class="text-xs text-umber">Ravi Vihar, Pallickal, Nooranad P.O, Pathanamthitta</p>
+                    <div class="flex flex-wrap justify-center gap-2 pt-2">
+                      <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Kind</span>
+                      <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Friendly</span>
+                      <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="couple-quote text-umber pt-4 mt-3 border-t border-marigold/25">
+                      “Warm, lovable, and effortlessly charming—a kind-hearted extrovert whose easy smile and friendly spirit make every gathering feel like home.”
+                    </p>
+                    <div class="couple-action-row">
+                      <button type="button" class="couple-btn couple-btn--bless bless-person-btn" data-bless="groom">
+                        <span>♥</span>
+                        <span>Bless Abhijith</span>
+                        <span class="bless-count font-semibold" data-bless-count="groom">24</span>
+                      </button>
+                      <button type="button" class="couple-btn couple-btn--flip flip-card-btn">
+                        <span>Fun Facts &#8635;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Back -->
+              <article class="couple-flip-face couple-flip-face--back couple-card paint-card paint-marigold bg-ivory p-7 sm:p-9 border border-marigold/45 shadow-lg text-center">
+                <div class="space-y-2">
+                  <span class="text-xs uppercase tracking-[0.25em] text-rose font-medium">Get to Know the Groom</span>
+                  <h3 class="font-serif text-3xl text-plum">Abhijith Jayakumar</h3>
+                </div>
+                <div class="space-y-4 text-left my-auto py-4">
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-marigold/25">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">Everyday Joy</p>
+                    <p class="text-sm text-plum mt-1">Strong filter coffee, spontaneous road trips, and making everyone around the table laugh.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-marigold/25">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">First Thought of Megha</p>
+                    <p class="text-sm text-plum mt-1 italic">“That bright, effortless laugh—the whole room felt warmer the moment she walked in.”</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-marigold/25">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">Can’t Wait For</p>
+                    <p class="text-sm text-plum mt-1">Seeing Megha in her wedding Kasavu at Puthiyakavu Temple &amp; sharing Sadhya with everyone we love.</p>
+                  </div>
+                </div>
+                <div class="couple-action-row">
+                  <button type="button" class="couple-btn couple-btn--bless bless-person-btn" data-bless="groom">
+                    <span>♥</span>
+                    <span>Send Blessings</span>
+                    <span class="bless-count font-semibold" data-bless-count="groom">24</span>
+                  </button>
+                  <button type="button" class="couple-btn couple-btn--flip flip-card-btn">
+                    <span>&#8634; Back to Portrait</span>
+                  </button>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <!-- Groom Card -->
-          <article class="couple-card paint-card paint-marigold bg-ivory p-6 sm:p-8 border border-marigold/40 shadow-md flex flex-col">
-            <div class="couple-arch-wrap">
-              <div class="couple-arch-outer couple-arch-outer--gold"></div>
-              <div class="couple-arch-frame couple-groom-bg">
-                <img src="./assets/groom-abhijith.jpg?v=2" alt="Smiling portrait of Abhijith Jayakumar" class="couple-groom-img w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
-                <div class="couple-arch-scrim"></div>
-                <span class="couple-role-badge">
-                  <span class="w-1.5 h-1.5 rounded-full bg-marigold"></span>
-                  The Groom
-                </span>
-              </div>
-            </div>
-
-            <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
-              <div class="space-y-1.5">
-                <h3 class="font-serif text-3xl sm:text-4xl text-plum">Abhijith Jayakumar</h3>
-                <p class="text-xs uppercase tracking-wider text-rose font-medium">
-                  S/o Late. Mr. Jayakumar &amp; Mrs. Sreelatha
-                </p>
-                <p class="text-xs text-umber">Ravi Vihar, Pallickal, Nooranad P.O, Pathanamthitta</p>
-                <div class="flex flex-wrap justify-center gap-2 pt-2">
-                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Kind</span>
-                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Friendly</span>
-                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+          <!-- Bride 3D Flip Card -->
+          <div class="couple-flip-scene" data-person="bride">
+            <div class="couple-flip-inner">
+              <!-- Front -->
+              <article class="couple-flip-face couple-card paint-card paint-rose bg-ivory p-6 sm:p-8 border border-rose/35 shadow-md flex flex-col h-full">
+                <div class="couple-arch-wrap">
+                  <div class="couple-arch-outer couple-arch-outer--rose"></div>
+                  <div class="couple-arch-frame bg-blush">
+                    <img src="./assets/bride-megha.jpg" alt="Megha H. Nair in traditional Kerala Kasavu saree" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
+                    <div class="couple-arch-scrim"></div>
+                    <span class="couple-role-badge">
+                      <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+                      The Bride
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <p class="couple-quote text-umber pt-4 mt-3 border-t border-marigold/25">
-                “Warm, lovable, and effortlessly charming—a kind-hearted extrovert whose easy smile and friendly spirit make every gathering feel like home.”
-              </p>
-            </div>
-          </article>
 
-          <!-- Bride Card -->
-          <article class="couple-card paint-card paint-rose bg-ivory p-6 sm:p-8 border border-rose/35 shadow-md flex flex-col">
-            <div class="couple-arch-wrap">
-              <div class="couple-arch-outer couple-arch-outer--rose"></div>
-              <div class="couple-arch-frame bg-blush">
-                <img src="./assets/bride-megha.jpg" alt="Megha H. Nair in traditional Kerala Kasavu saree" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
-                <div class="couple-arch-scrim"></div>
-                <span class="couple-role-badge">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
-                  The Bride
-                </span>
-              </div>
-            </div>
-
-            <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
-              <div class="space-y-1.5">
-                <h3 class="font-serif text-3xl sm:text-4xl text-plum">Megha H. Nair</h3>
-                <p class="text-xs uppercase tracking-wider text-rose font-medium">
-                  D/o Mr. Hariprasad &amp; Mrs. Jayasree
-                </p>
-                <p class="text-xs text-umber">Naduvilethu House, Kottathoor P.O, Ayiroor</p>
-                <div class="flex flex-wrap justify-center gap-2 pt-2">
-                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Bright</span>
-                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Loving</span>
-                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+                <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    <h3 class="font-serif text-3xl sm:text-4xl text-plum">Megha H. Nair</h3>
+                    <p class="text-xs uppercase tracking-wider text-rose font-medium">
+                      D/o Mr. Hariprasad &amp; Mrs. Jayasree
+                    </p>
+                    <p class="text-xs text-umber">Naduvilethu House, Kottathoor P.O, Ayiroor</p>
+                    <div class="flex flex-wrap justify-center gap-2 pt-2">
+                      <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Bright</span>
+                      <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Loving</span>
+                      <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="couple-quote text-umber pt-4 mt-3 border-t border-rose/20">
+                      “Bright, affectionate, and full of joyful energy—a sweet-natured extrovert whose warmth, laughter, and loving heart light up every room she enters.”
+                    </p>
+                    <div class="couple-action-row">
+                      <button type="button" class="couple-btn couple-btn--bless bless-person-btn" data-bless="bride">
+                        <span>♥</span>
+                        <span>Bless Megha</span>
+                        <span class="bless-count font-semibold" data-bless-count="bride">28</span>
+                      </button>
+                      <button type="button" class="couple-btn couple-btn--flip flip-card-btn">
+                        <span>Fun Facts &#8635;</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <p class="couple-quote text-umber pt-4 mt-3 border-t border-rose/20">
-                “Bright, affectionate, and full of joyful energy—a sweet-natured extrovert whose warmth, laughter, and loving heart light up every room she enters.”
-              </p>
+              </article>
+
+              <!-- Back -->
+              <article class="couple-flip-face couple-flip-face--back couple-card paint-card paint-rose bg-ivory p-7 sm:p-9 border border-rose/40 shadow-lg text-center">
+                <div class="space-y-2">
+                  <span class="text-xs uppercase tracking-[0.25em] text-rose font-medium">Get to Know the Bride</span>
+                  <h3 class="font-serif text-3xl text-plum">Megha H. Nair</h3>
+                </div>
+                <div class="space-y-4 text-left my-auto py-4">
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-rose/20">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">Everyday Joy</p>
+                    <p class="text-sm text-plum mt-1">Fresh jasmine flowers, monsoon evenings with warm chai, and bringing family together.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-rose/20">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">First Thought of Abhijith</p>
+                    <p class="text-sm text-plum mt-1 italic">“So genuinely kind, easy to talk to, and instantly felt like home.”</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-blush/80 border border-rose/20">
+                    <p class="text-[11px] uppercase tracking-widest text-rose font-semibold">Can’t Wait For</p>
+                    <p class="text-sm text-plum mt-1">Walking into the courtyard to Nadaswaram &amp; celebrating all night at our reception.</p>
+                  </div>
+                </div>
+                <div class="couple-action-row">
+                  <button type="button" class="couple-btn couple-btn--bless bless-person-btn" data-bless="bride">
+                    <span>♥</span>
+                    <span>Send Blessings</span>
+                    <span class="bless-count font-semibold" data-bless-count="bride">28</span>
+                  </button>
+                  <button type="button" class="couple-btn couple-btn--flip flip-card-btn">
+                    <span>&#8634; Back to Portrait</span>
+                  </button>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>

@@ -3,11 +3,6 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize Lucide Icons
-  if (window.lucide) {
-    lucide.createIcons();
-  }
-
   // 2. Toast Helper
   const toastEl = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-message');
@@ -70,88 +65,31 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 5. GSAP Animations (respecting reduced motion)
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.gsap && !prefersReducedMotion) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    gsap.from('.hero-stagger > *', {
-      y: 26,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
-
-    gsap.from('.hero-image-wrap', {
-      y: 36,
-      opacity: 0,
-      duration: 1.1,
-      delay: 0.2,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
-
-    // Section Headings
-    gsap.utils.toArray('.reveal-up').forEach((el) => {
-      gsap.from(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          once: true,
-        },
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
+  // 5. Paint blooms behind each section the first time it scrolls into view
+  if (window.IntersectionObserver) {
+    const paint = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        entry.target.classList.remove('unpainted');
+        paint.unobserve(entry.target);
       });
-    });
-
-    // Story Cards Stagger
-    gsap.from('.story-card', {
-      scrollTrigger: {
-        trigger: '#story',
-        start: 'top 75%',
-        once: true,
-      },
-      y: 28,
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.12,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-    });
-
-    // Memory Polaroids Stagger
-    gsap.from('.memory-item', {
-      scrollTrigger: {
-        trigger: '#memories-grid',
-        start: 'top 80%',
-        once: true,
-      },
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
+    }, { rootMargin: '0px 0px -25% 0px' });
+    document.querySelectorAll('main > section:not(#hero), #ending').forEach((section) => {
+      section.classList.add('unpainted');
+      paint.observe(section);
     });
   }
 
-  // Helper for pill tab groups (avoids hover:text-espresso contrast bug on active dark pills)
+  // Helper for pill tab groups (avoids hover:text-plum contrast bug on active dark pills)
   function setActivePill(group, activeBtn, inactiveBgClass) {
     group.forEach((btn) => {
       const isActive = btn === activeBtn;
       btn.classList.toggle('active', isActive);
-      btn.classList.toggle('bg-espresso', isActive);
+      btn.classList.toggle('bg-plum', isActive);
       btn.classList.toggle('text-ivory', isActive);
       btn.classList.toggle('hover:text-ivory', isActive);
       btn.classList.toggle(inactiveBgClass, !isActive);
       btn.classList.toggle('text-umber', !isActive);
-      btn.classList.toggle('hover:text-espresso', !isActive);
+      btn.classList.toggle('hover:text-plum', !isActive);
     });
   }
 
@@ -162,20 +100,28 @@ document.addEventListener('DOMContentLoaded', () => {
   cardTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.card;
-      setActivePill(cardTabs, tab, 'bg-linen');
+      setActivePill(cardTabs, tab, 'bg-blush');
 
       cardPanels.forEach((panel) => {
         if (panel.id === `card-panel-${target}`) {
           panel.classList.remove('hidden');
-          if (window.gsap && !prefersReducedMotion) {
-            gsap.fromTo(panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
-          }
         } else {
           panel.classList.add('hidden');
         }
       });
     });
   });
+
+  // Hidden cards load lazily, so fetch them all before printing
+  const printBtn = document.getElementById('print-card');
+  if (printBtn) {
+    printBtn.addEventListener('click', async () => {
+      const images = [...document.querySelectorAll('.wedding-card-panel img')];
+      images.forEach((img) => { img.loading = 'eager'; });
+      await Promise.allSettled(images.map((img) => img.decode()));
+      window.print();
+    });
+  }
 
   // 7. Copy Venue Address & Download Calendar (.ics)
   const copyBtn = document.getElementById('copy-address');
@@ -204,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'DTSTART:20270204T054500Z',
         'DTEND:20270204T083000Z',
         'SUMMARY:Abhijith & Megha Wedding Muhurtham',
-        'LOCATION:Puthiyakavu Temple, Ayiroor, Kerala',
+        'LOCATION:Puthiyakavu Temple\\, Ayiroor\\, Kerala',
         'DESCRIPTION:Subha Muhurtham between 11:15 AM and 12:00 PM followed by traditional Kerala Sadhya. Contacts: +91 94007 30125 / +91 94954 38051.',
         'END:VEVENT',
         'END:VCALENDAR',
@@ -308,28 +254,26 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       name: 'Meera',
       text: 'Sharing every bit of joy and happiness as you both begin this beautiful chapter together! Counting down to February 4th.',
-      date: 'With Love',
     },
     {
-      name: 'Ravivihar Family, Noranad',
+      name: 'Ravi Vihar Family',
       text: 'May Lord Krishna bless Abhijith and Megha with lifelong harmony, warmth, and laughter.',
-      date: 'Groom’s Family',
     },
     {
-      name: 'Naduvilethu Family, Ayiroor',
+      name: 'Naduvilethu Family',
       text: 'Warmest welcome to everyone joining us at Puthiyakavu Temple. Cannot wait to celebrate together over Sadhya!',
-      date: 'Bride’s Family',
     },
     {
       name: 'Arjun & Karthik',
       text: 'Wishing our favorite couple a lifetime of happiness, road trips, and endless filter coffee.',
-      date: 'College Friends',
     },
   ];
 
   const wishesWall = document.getElementById('wishes-wall');
   const wishForm = document.getElementById('wish-form');
-  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v1';
+  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v2';
+
+  const PAINTS = ['rose', 'marigold', 'peacock', 'leaf'];
 
   function loadWishes() {
     try {
@@ -344,23 +288,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!wishesWall) return;
     const wishes = loadWishes();
     wishesWall.innerHTML = '';
-    wishes.forEach((w) => {
+    wishes.forEach((w, i) => { // counted from the oldest, so a card keeps its colour
       const card = document.createElement('article');
-      card.className = 'bg-linen/70 rounded-2xl p-6 border border-espresso/10 flex flex-col justify-between space-y-4';
+      card.className = `paint-card paint-${PAINTS[(wishes.length - i) % PAINTS.length]} bg-ivory rounded-2xl p-6 border border-plum/10 flex flex-col justify-between space-y-4`;
       const quote = document.createElement('p');
-      quote.className = 'font-serif italic text-lg text-espresso leading-relaxed';
+      quote.className = 'font-serif italic text-lg text-plum leading-relaxed';
       quote.textContent = `“${w.text}”`;
 
       const footer = document.createElement('div');
-      footer.className = 'pt-2 border-t border-espresso/10 flex items-center justify-between text-xs';
+      footer.className = 'pt-2 border-t border-plum/10 text-xs';
       const author = document.createElement('span');
-      author.className = 'font-medium text-terracotta';
+      author.className = 'font-medium text-rose';
       author.textContent = w.name;
-      const tag = document.createElement('span');
-      tag.className = 'text-umber';
-      tag.textContent = w.date || 'Guestbook Note';
 
-      footer.append(author, tag);
+      footer.append(author);
       card.append(quote, footer);
       wishesWall.appendChild(card);
     });
@@ -377,17 +318,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!name || !text) return;
 
       const wishes = loadWishes();
-      wishes.unshift({ name, text, date: 'Just Now' });
-      localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes));
+      wishes.unshift({ name, text });
+      try {
+        localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes));
+      } catch {
+        showToast('This browser is blocking storage, so your wish could not be saved');
+        return;
+      }
       renderWishes();
+      wishesWall.classList.add('settled');
+      wishesWall.firstElementChild.classList.add('fresh');
+      wishesWall.firstElementChild.scrollIntoView({ block: 'center' });
       wishForm.reset();
       showToast('Your warm wish was pinned to the guestbook');
     });
   }
 
-  // 12. RSVP Modal
+  // 12. RSVP Modal: replies are emailed to the family, with WhatsApp as the backup
+  // Free key from web3forms.com, made with the email that should receive RSVPs. It is safe to publish.
+  // While it is empty, replies go through WhatsApp only.
+  const EMAIL_KEY = '';
+  const WHATSAPP = '916238374863';
   const rsvpModal = document.getElementById('rsvp-modal');
-  const openRsvpBtns = [document.getElementById('open-rsvp-nav'), document.getElementById('open-rsvp-hero')];
+  const openRsvpBtns = [document.getElementById('open-rsvp-nav'), document.getElementById('open-rsvp-hero'), document.getElementById('open-rsvp-end')];
   const closeRsvpBtn = document.getElementById('close-rsvp');
   const rsvpDoneBtn = document.getElementById('rsvp-done');
   const rsvpForm = document.getElementById('rsvp-form');
@@ -397,6 +350,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openRsvp() {
     if (!rsvpModal) return;
+    rsvpFormWrap.classList.remove('hidden');
+    rsvpSuccess.classList.add('hidden');
     rsvpModal.classList.remove('hidden');
     rsvpModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -413,39 +368,69 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btn) btn.addEventListener('click', openRsvp);
   });
   if (closeRsvpBtn) closeRsvpBtn.addEventListener('click', closeRsvp);
-  if (rsvpDoneBtn) {
-    rsvpDoneBtn.addEventListener('click', () => {
-      closeRsvp();
-      setTimeout(() => {
-        rsvpFormWrap.classList.remove('hidden');
-        rsvpSuccess.classList.add('hidden');
-      }, 300);
-    });
-  }
+  if (rsvpDoneBtn) rsvpDoneBtn.addEventListener('click', closeRsvp);
   if (rsvpModal) {
     rsvpModal.addEventListener('click', (e) => {
       if (e.target === rsvpModal) closeRsvp();
     });
   }
 
-  if (rsvpForm) {
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const guestName = document.getElementById('rsvp-name').value.trim() || 'Friend';
-      const attendance = rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'yes';
-      const guests = document.getElementById('rsvp-guests').value;
-      const diet = document.getElementById('rsvp-diet').value.trim();
-      const song = document.getElementById('rsvp-song').value.trim();
+  async function emailRsvp(name, message) {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: EMAIL_KEY, subject: `Wedding RSVP from ${name}`, name, message }),
+        signal: AbortSignal.timeout(15000),
+      });
+      return res.ok && (await res.json()).success === true;
+    } catch {
+      return false;
+    }
+  }
 
-      localStorage.setItem(
-        'abhijith_megha_rsvp_v1',
-        JSON.stringify({ guestName, attendance, guests, diet, song, submittedAt: new Date().toISOString() })
-      );
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const guestName = document.getElementById('rsvp-name').value.trim();
+      if (!guestName) return;
+      const coming = rsvpForm.querySelector('input[name="attendance"]:checked').value === 'yes';
+      const guests = document.getElementById('rsvp-guests').selectedOptions[0].text;
+      const diet = document.getElementById('rsvp-diet').value.trim();
+      const note = document.getElementById('rsvp-song').value.trim();
+
+      const lines = [
+        'RSVP for Abhijith & Megha, 4 February 2027',
+        `Name: ${guestName}`,
+        coming ? 'We will be there for the Muhurtham' : 'We cannot be there, and send our blessings from afar',
+        coming && guests,
+        coming && diet && `Dietary notes: ${diet}`,
+        note && `Note: ${note}`,
+      ].filter(Boolean);
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const result = document.getElementById('rsvp-result');
+      const link = document.getElementById('rsvp-link');
+      link.href = url;
+      let emailed = false;
+      if (EMAIL_KEY) {
+        const sendBtn = rsvpForm.querySelector('button[type="submit"]');
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Sending...';
+        emailed = await emailRsvp(guestName, lines.join('\n'));
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send RSVP';
+        result.textContent = emailed
+          ? 'Your reply has been sent to the family. We look forward to celebrating with you!'
+          : 'We could not send your reply by email. Please tap below to send it on WhatsApp instead.';
+      } else {
+        window.open(url, '_blank', 'noopener');
+      }
+      link.classList.toggle('hidden', emailed);
+      if (emailed) rsvpForm.reset();
 
       rsvpConfirmName.textContent = guestName;
       rsvpFormWrap.classList.add('hidden');
       rsvpSuccess.classList.remove('hidden');
-      showToast('RSVP received with gratitude!');
     });
   }
 
@@ -456,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicPauseIcon = document.getElementById('music-pause-icon');
   const musicStatus = document.getElementById('music-status');
   const musicBars = document.getElementById('music-bars');
-  let userPausedMusic = false;
+  let wantsMusic = false;
 
   function syncMusicUI(isPlaying) {
     if (!musicToggle) return;
@@ -472,40 +457,139 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (audio && musicToggle) {
-    audio.volume = 0.55;
+    audio.addEventListener('play', () => syncMusicUI(true));
+    audio.addEventListener('pause', () => syncMusicUI(false));
 
-    musicToggle.addEventListener('click', async () => {
-      if (audio.paused) {
-        userPausedMusic = false;
-        try {
-          await audio.play();
-          syncMusicUI(true);
-        } catch {
-          showToast('Tap again to play wedding music');
-        }
-      } else {
-        userPausedMusic = true;
-        audio.pause();
-        syncMusicUI(false);
-      }
+    musicToggle.addEventListener('click', () => {
+      wantsMusic = audio.paused;
+      if (wantsMusic) audio.play().catch(() => showToast('Tap again to play wedding music'));
+      else audio.pause();
     });
 
-    // Gentle auto-start on first user interaction anywhere on the page
-    const startOnFirstInteraction = async (e) => {
-      if (e && e.target && e.target.closest && e.target.closest('#music-toggle')) return;
-      if (userPausedMusic || !audio.paused) return;
-      try {
-        await audio.play();
-        syncMusicUI(true);
-      } catch {
-        // Browser blocked autoplay; user can click the music pill directly
-      }
-      window.removeEventListener('pointerdown', startOnFirstInteraction);
-      window.removeEventListener('keydown', startOnFirstInteraction);
-    };
+    // Quiet while the guest is in another tab or app, such as WhatsApp
+    document.addEventListener('visibilitychange', () => {
+      if (!wantsMusic) return;
+      if (document.hidden) audio.pause();
+      else audio.play().catch(() => {});
+    });
+  }
 
-    window.addEventListener('pointerdown', startOnFirstInteraction, { once: true });
-    window.addEventListener('keydown', startOnFirstInteraction, { once: true });
+  // 14. Opening Cover: the tap that opens the card also lets the browser play sound
+  const cover = document.getElementById('cover');
+  const behindCover = [...document.body.children].filter((el) => el !== cover && el.tagName !== 'SCRIPT');
+  behindCover.forEach((el) => { el.inert = true; });
+
+  // Show the card once fonts and first pictures are in, or after 6s on slow networks
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let painting = null;
+  const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+  const firstPictures = [...document.querySelectorAll('#cover img, #hero img')].map((img) => img.decode());
+  Promise.all([
+    wait(calm ? 800 : 4900), // the four colours in styles.css
+    Promise.race([Promise.allSettled([document.fonts.ready, ...firstPictures]), wait(6000)]),
+  ]).then(() => {
+    const portrait = document.getElementById('portrait');
+    try {
+      if (portrait.naturalWidth) {
+        painting = window.createOpening(document.getElementById('painting'), portrait, portrait.parentElement, [...cover.querySelectorAll('.drop-name')]);
+      }
+    } catch (error) {
+      console.error('Opening painting skipped:', error); // the invitation must still open
+    }
+    cover.classList.add('ready');
+  });
+
+  function enterSite() {
+    if (cover.classList.contains('leaving')) return;
+    cover.classList.add('leaving');
+    behindCover.forEach((el) => { el.inert = false; });
+    document.documentElement.classList.remove('covered');
+    navbar.querySelector('a').focus({ preventScroll: true });
+    setTimeout(() => cover.remove(), 600); // matches the fade in styles.css
+  }
+  document.getElementById('skip-opening').addEventListener('click', enterSite);
+
+  document.getElementById('open-invitation').addEventListener('click', () => {
+    wantsMusic = true;
+    audio.play().catch(() => {
+      wantsMusic = false;
+      showToast('Tap the music button to play the song');
+    });
+    cover.classList.add('opening');
+    if (painting && !calm) painting.play(enterSite);
+    else enterSite();
+  }, { once: true });
+
+  // 15. Interactive Bride & Groom Flip Cards, Blessing Counters & Petal Shower
+  function showerPetals(count = 22) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#B42D62', '#C48B38', '#E38E7D', '#D9A74A', '#8F1A4B'];
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'wedding-petal';
+      const size = 9 + Math.random() * 10;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 1.25}px`;
+      petal.style.left = `${Math.random() * 100}vw`;
+      petal.style.backgroundColor = colors[i % colors.length];
+      petal.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 160}px`);
+      petal.style.setProperty('--drift-rot', `${(Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 240)}deg`);
+      petal.style.setProperty('--drift-dur', `${2.6 + Math.random() * 1.8}s`);
+      petal.style.animationDelay = `${Math.random() * 0.45}s`;
+      document.body.appendChild(petal);
+      petal.addEventListener('animationend', () => petal.remove(), { once: true });
+    }
+  }
+
+  document.querySelectorAll('.flip-card-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const scene = btn.closest('.couple-flip-scene');
+      if (scene) scene.classList.toggle('is-flipped');
+    });
+  });
+
+  const BLESS_STORAGE_KEY = 'abhijith_megha_blessings_v1';
+  const defaultBlessings = { groom: 24, bride: 28 };
+  let blessingCounts = { ...defaultBlessings };
+  try {
+    const saved = JSON.parse(localStorage.getItem(BLESS_STORAGE_KEY));
+    if (saved && typeof saved.groom === 'number' && typeof saved.bride === 'number') {
+      blessingCounts = saved;
+    }
+  } catch { /* use defaults */ }
+
+  function renderBlessings() {
+    document.querySelectorAll('[data-bless-count="groom"]').forEach((el) => {
+      el.textContent = String(blessingCounts.groom);
+    });
+    document.querySelectorAll('[data-bless-count="bride"]').forEach((el) => {
+      el.textContent = String(blessingCounts.bride);
+    });
+  }
+  renderBlessings();
+
+  document.querySelectorAll('.bless-person-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const who = btn.dataset.bless;
+      if (!who || !(who in blessingCounts)) return;
+      blessingCounts[who] += 1;
+      localStorage.setItem(BLESS_STORAGE_KEY, JSON.stringify(blessingCounts));
+      renderBlessings();
+      showerPetals(20);
+      showToast(who === 'groom' ? 'Warm blessings sent to Abhijith!' : 'Warm blessings sent to Megha!');
+    });
+  });
+
+  const medallionBtn = document.getElementById('medallion-bless');
+  if (medallionBtn) {
+    medallionBtn.addEventListener('click', () => {
+      blessingCounts.groom += 1;
+      blessingCounts.bride += 1;
+      localStorage.setItem(BLESS_STORAGE_KEY, JSON.stringify(blessingCounts));
+      renderBlessings();
+      showerPetals(32);
+      showToast('Showering warm blessings on Abhijith & Megha!');
+    });
   }
 
   // Global Escape key closes modals
