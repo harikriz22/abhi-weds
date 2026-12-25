@@ -561,12 +561,15 @@ main > .unpainted h2::after {
 
 .couple-card {
   border-radius: 2rem;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  transition: box-shadow 0.45s ease;
 }
 
 .couple-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 26px 52px -14px rgba(59, 26, 46, 0.16);
+}
+
+.couple-flip-scene:not(.is-flipped):hover {
+  transform: translateY(-4px);
 }
 
 .couple-arch-wrap {
@@ -670,6 +673,7 @@ main > .unpainted h2::after {
 
 .couple-flip-scene {
   perspective: 1400px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .couple-flip-inner {
@@ -689,6 +693,10 @@ main > .unpainted h2::after {
   -webkit-backface-visibility: hidden;
 }
 
+.couple-flip-scene.is-flipped .couple-flip-face:not(.couple-flip-face--back) {
+  pointer-events: none;
+}
+
 .couple-flip-face--back {
   position: absolute;
   inset: 0;
@@ -696,6 +704,11 @@ main > .unpainted h2::after {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  pointer-events: none;
+}
+
+.couple-flip-scene.is-flipped .couple-flip-face--back {
+  pointer-events: auto;
 }
 
 .couple-medallion {
