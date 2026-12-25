@@ -580,9 +580,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const medallionBtn = document.getElementById('medallion-bless');
-  if (medallionBtn) {
-    medallionBtn.addEventListener('click', () => {
+  ['medallion-bless', 'medallion-bless-mobile'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
       blessingCounts.groom += 1;
       blessingCounts.bride += 1;
       localStorage.setItem(BLESS_STORAGE_KEY, JSON.stringify(blessingCounts));
@@ -590,6 +591,40 @@ document.addEventListener('DOMContentLoaded', () => {
       showerPetals(32);
       showToast('Showering warm blessings on Abhijith & Megha!');
     });
+  });
+
+  // Mobile-friendly scroll reveal & watercolor spread on touch screens
+  const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll('.couple-flip-scene, .story-card, .memory-item, .faq-item');
+  if (!calmMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('mobile-reveal'));
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  if ('IntersectionObserver' in window && window.matchMedia('(hover: none), (max-width: 1023px)').matches) {
+    const coupleCards = document.querySelectorAll('.couple-card');
+    const washObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    coupleCards.forEach((card) => washObserver.observe(card));
   }
 
   // Global Escape key closes modals
