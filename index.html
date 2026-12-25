@@ -209,7 +209,9 @@
 
     <!-- BRIDE & GROOM SECTION -->
     <section id="couple" class="py-24 sm:py-32 relative overflow-hidden">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="couple-section-glow absolute inset-0 pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
         <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
           <span class="text-xs uppercase tracking-[0.25em] text-rose font-medium">The Couple</span>
           <h2 class="font-serif text-4xl sm:text-5xl text-plum">Bride &amp; Groom</h2>
@@ -218,45 +220,74 @@
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+        <div class="relative grid md:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+          <!-- Center Connecting Medallion (Desktop) -->
+          <div class="couple-medallion" aria-hidden="true">
+            <span class="font-script text-3xl text-rose leading-none mt-1">&amp;</span>
+          </div>
+
           <!-- Groom Card -->
-          <article class="paint-card paint-marigold bg-ivory rounded-3xl p-5 sm:p-7 border border-marigold/35 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
-            <div class="relative rounded-t-[200px] rounded-b-2xl overflow-hidden bg-blush aspect-[4/5] mb-6 border-2 border-marigold/30">
-              <img src="./assets/groom-abhijith.jpg?v=2" alt="Smiling portrait of Abhijith Jayakumar" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
-              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-plum/55 to-transparent"></div>
-              <span class="absolute bottom-4 left-5 text-xs uppercase tracking-[0.2em] text-ivory/95 font-medium">The Groom</span>
+          <article class="couple-card paint-card paint-marigold bg-ivory p-6 sm:p-8 border border-marigold/40 shadow-md flex flex-col">
+            <div class="couple-arch-wrap">
+              <div class="couple-arch-outer couple-arch-outer--gold"></div>
+              <div class="couple-arch-frame couple-groom-bg">
+                <img src="./assets/groom-abhijith.jpg?v=2" alt="Smiling portrait of Abhijith Jayakumar" class="couple-groom-img w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="couple-arch-scrim"></div>
+                <span class="couple-role-badge">
+                  <span class="w-1.5 h-1.5 rounded-full bg-marigold"></span>
+                  The Groom
+                </span>
+              </div>
             </div>
-            <div class="space-y-2.5 px-1 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="font-serif text-3xl text-plum">Abhijith Jayakumar</h3>
-                <p class="text-xs uppercase tracking-wider text-rose font-medium mt-1">
+
+            <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <h3 class="font-serif text-3xl sm:text-4xl text-plum">Abhijith Jayakumar</h3>
+                <p class="text-xs uppercase tracking-wider text-rose font-medium">
                   S/o Late. Mr. Jayakumar &amp; Mrs. Sreelatha
                 </p>
-                <p class="text-xs text-umber mt-0.5">Ravi Vihar, Pallickal, Nooranad P.O, Pathanamthitta</p>
+                <p class="text-xs text-umber">Ravi Vihar, Pallickal, Nooranad P.O, Pathanamthitta</p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Kind</span>
+                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Friendly</span>
+                  <span class="px-3 py-1 rounded-full bg-blush border border-marigold/30 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+                </div>
               </div>
-              <p class="text-sm text-umber leading-relaxed pt-2 border-t border-plum/10">
-                Warm, lovable, and effortlessly charming—a kind-hearted extrovert whose easy smile and friendly spirit make every gathering feel like home.
+              <p class="couple-quote text-umber pt-4 mt-3 border-t border-marigold/25">
+                “Warm, lovable, and effortlessly charming—a kind-hearted extrovert whose easy smile and friendly spirit make every gathering feel like home.”
               </p>
             </div>
           </article>
 
           <!-- Bride Card -->
-          <article class="paint-card paint-rose bg-ivory rounded-3xl p-5 sm:p-7 border border-rose/30 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
-            <div class="relative rounded-t-[200px] rounded-b-2xl overflow-hidden bg-blush aspect-[4/5] mb-6 border-2 border-rose/25">
-              <img src="./assets/bride-megha.jpg" alt="Megha H. Nair in traditional Kerala Kasavu saree" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
-              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-plum/55 to-transparent"></div>
-              <span class="absolute bottom-4 left-5 text-xs uppercase tracking-[0.2em] text-ivory/95 font-medium">The Bride</span>
+          <article class="couple-card paint-card paint-rose bg-ivory p-6 sm:p-8 border border-rose/35 shadow-md flex flex-col">
+            <div class="couple-arch-wrap">
+              <div class="couple-arch-outer couple-arch-outer--rose"></div>
+              <div class="couple-arch-frame bg-blush">
+                <img src="./assets/bride-megha.jpg" alt="Megha H. Nair in traditional Kerala Kasavu saree" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="couple-arch-scrim"></div>
+                <span class="couple-role-badge">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+                  The Bride
+                </span>
+              </div>
             </div>
-            <div class="space-y-2.5 px-1 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="font-serif text-3xl text-plum">Megha H. Nair</h3>
-                <p class="text-xs uppercase tracking-wider text-rose font-medium mt-1">
+
+            <div class="space-y-3 px-1 text-center flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <h3 class="font-serif text-3xl sm:text-4xl text-plum">Megha H. Nair</h3>
+                <p class="text-xs uppercase tracking-wider text-rose font-medium">
                   D/o Mr. Hariprasad &amp; Mrs. Jayasree
                 </p>
-                <p class="text-xs text-umber mt-0.5">Naduvilethu House, Kottathoor P.O, Ayiroor</p>
+                <p class="text-xs text-umber">Naduvilethu House, Kottathoor P.O, Ayiroor</p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Bright</span>
+                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Loving</span>
+                  <span class="px-3 py-1 rounded-full bg-blush border border-rose/25 text-[11px] uppercase tracking-wider text-umber">Extrovert</span>
+                </div>
               </div>
-              <p class="text-sm text-umber leading-relaxed pt-2 border-t border-plum/10">
-                Bright, affectionate, and full of joyful energy—a sweet-natured extrovert whose warmth, laughter, and loving heart light up every room she enters.
+              <p class="couple-quote text-umber pt-4 mt-3 border-t border-rose/20">
+                “Bright, affectionate, and full of joyful energy—a sweet-natured extrovert whose warmth, laughter, and loving heart light up every room she enters.”
               </p>
             </div>
           </article>
