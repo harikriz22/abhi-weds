@@ -263,15 +263,11 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Naduvilethu Family',
       text: 'Warmest welcome to everyone joining us at Puthiyakavu Temple. Cannot wait to celebrate together over Sadhya!',
     },
-    {
-      name: 'Arjun & Karthik',
-      text: 'Wishing our favorite couple a lifetime of happiness, road trips, and endless filter coffee.',
-    },
   ];
 
   const wishesWall = document.getElementById('wishes-wall');
   const wishForm = document.getElementById('wish-form');
-  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v2';
+  const STORAGE_KEY_WISHES = 'abhijith_megha_wishes_v3';
 
   const PAINTS = ['rose', 'marigold', 'peacock', 'leaf'];
 
